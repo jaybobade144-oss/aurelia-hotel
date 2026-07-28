@@ -1,17 +1,45 @@
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
+import { toast } from "sonner";
+import { useEffect } from "react";
 
 export function AdminGuard({ children }) {
-  const { isAdmin, isAuthenticated } = useAuth();
-  if (!isAuthenticated) return <Navigate to="/" replace />;
-  if (!isAdmin) return <Navigate to="/customer/dashboard" replace />;
+  const { isAdmin, isAuthenticated, isCustomer } = useAuth();
+  const location = useLocation();
+
+  useEffect(() => {
+    if (isAuthenticated && !isAdmin) {
+      toast.error("Access Denied: Admin privileges required.");
+    }
+  }, [isAuthenticated, isAdmin, location]);
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace state={{ from: location }} />;
+  }
+
+  if (!isAdmin || isCustomer) {
+    return <Navigate to="/customer/dashboard" replace />;
+  }
+
   return children;
 }
 
 export function CustomerGuard({ children }) {
-  const { isCustomer, isAuthenticated } = useAuth();
-  if (!isAuthenticated) return <Navigate to="/" replace />;
-  if (!isCustomer) return <Navigate to="/admin/dashboard" replace />;
+  const { isCustomer, isAuthenticated, isAdmin } = useAuth();
+  const location = useLocation();
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace state={{ from: location }} />;
+  }
+
+  if (isAdmin) {
+    return <Navigate to="/admin/dashboard" replace />;
+  }
+
+  if (!isCustomer) {
+    return <Navigate to="/login" replace />;
+  }
+
   return children;
 }
 

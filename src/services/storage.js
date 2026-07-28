@@ -1,4 +1,6 @@
-// localStorage service — all CRUD operations with automatic serialization
+import { generateToken, verifyToken } from "@/lib/jwt";
+
+// localStorage service — all CRUD operations with automatic serialization & token validation
 const KEYS = {
   AUTH: "hms_auth",
   ROOMS: "hms_rooms",
@@ -47,9 +49,10 @@ function getById(key, id) {
 
 function create(key, item) {
   const items = getAll(key);
-  items.push({ ...item, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() });
+  const newItem = { ...item, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
+  items.push(newItem);
   set(key, items);
-  return item;
+  return newItem;
 }
 
 function update(key, id, updates) {
@@ -75,11 +78,45 @@ function seed(key, data) {
   }
 }
 
-// Auth
+// Auth with JWT security token
 const auth = {
-  getSession: () => get(KEYS.AUTH),
-  setSession: (role) => set(KEYS.AUTH, { role, loginTime: new Date().toISOString() }),
-  clearSession: () => remove(KEYS.AUTH),
+  getSession: () => {
+    const sessionData = get(KEYS.AUTH);
+    if (!sessionData || !sessionData.token) return null;
+
+    // Verify token validity & expiration
+    const claims = verifyToken(sessionData.token);
+    if (!claims) {
+      remove(KEYS.AUTH); // Expired or invalid token teardown
+      return null;
+    }
+
+    return {
+      role: claims.role,
+      email: claims.sub,
+      token: sessionData.token,
+      loginTime: sessionData.loginTime,
+    };
+  },
+
+  setSession: (role, email = null) => {
+    const userEmail = email || (role === "admin" ? "admin@luminagrand.com" : "guest@luminagrand.com");
+    const token = generateToken({ sub: userEmail, role });
+    const sessionData = {
+      token,
+      role,
+      email: userEmail,
+      loginTime: new Date().toISOString(),
+    };
+    set(KEYS.AUTH, sessionData);
+    return sessionData;
+  },
+
+  clearSession: () => {
+    remove(KEYS.AUTH);
+  },
+
+  verifyToken: (token) => verifyToken(token),
 };
 
 // Rooms
@@ -92,10 +129,21 @@ const rooms = {
   seed: (data) => seed(KEYS.ROOMS, data),
 };
 
-// Bookings
+// Bookings (with Customer Isolation helper)
 const bookings = {
   getAll: () => getAll(KEYS.BOOKINGS),
   getById: (id) => getById(KEYS.BOOKINGS, id),
+  getByCustomerEmail: (email) => {
+    const all = getAll(KEYS.BOOKINGS);
+    if (!email) return all;
+    // Filter customer-owned bookings by guestEmail, customer flag, or guestName
+    return all.filter(
+      (b) =>
+        b.guestEmail?.toLowerCase() === email.toLowerCase() ||
+        b.guestId === "customer" ||
+        b.isCustomerBooking === true
+    );
+  },
   create: (booking) => create(KEYS.BOOKINGS, booking),
   update: (id, updates) => update(KEYS.BOOKINGS, id, updates),
   delete: (id) => deleteItem(KEYS.BOOKINGS, id),

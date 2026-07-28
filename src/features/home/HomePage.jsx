@@ -1,6 +1,5 @@
 import {
   ArrowRight,
-  Bath,
   BedDouble,
   BellRing,
   CalendarDays,
@@ -27,15 +26,17 @@ import {
   CheckCircle2,
   Clock3,
   Sofa,
-  UserRound,
   BadgeCheck,
+  UserPlus,
+  LogIn,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { AnimatedSection } from "@/components/shared/AnimatedSection";
 
 const navigation = [
   { label: "Home", href: "#home" },
@@ -68,7 +69,7 @@ const featuredRooms = [
   {
     title: "Garden Residence",
     image:
-      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80",
     price: "$285/night",
     rating: "4.7",
     description: "Quiet retreat with soft lighting and a private terrace.",
@@ -122,45 +123,40 @@ const services = [
   { title: "Swimming Pool", description: "Infinity views and private cabanas", icon: Waves },
   { title: "Gym", description: "Modern equipment with personal coaching", icon: Dumbbell },
   { title: "Conference Hall", description: "Fully equipped spaces for memorable events", icon: Sofa },
-  { title: "Airport Pickup", description: "Seamless transfers from arrival to departure", icon: Car },
-  { title: "Free Wi-Fi", description: "Stay connected throughout the property", icon: Wifi },
-  { title: "Parking", description: "Secure parking with valet assistance", icon: Car },
-  { title: "Laundry", description: "Fast turnaround and premium care", icon: Shirt },
-  { title: "Room Service", description: "Curated meals delivered with care", icon: ConciergeBell },
 ];
 
 const facilities = [
   { title: "Concierge", description: "Tailored visits and local recommendations", icon: Compass },
   { title: "24/7 Front Desk", description: "Always ready for check-in or assistance", icon: Clock3 },
   { title: "Luxury Lounge", description: "A relaxing atmosphere for guests", icon: Sparkles },
-  { title: "Wellness Center", description: "Massage, sauna, and wellness therapy", icon: Bath },
+  { title: "Airport Pickup", description: "Seamless transfers from arrival to departure", icon: Car },
 ];
 
 const galleryImages = [
-  "https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80",
-  "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80",
+  "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80",
   "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
 ];
 
 function SectionHeading({ eyebrow, title, description }) {
   return (
     <div className="max-w-2xl">
-      <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-slate-500">{eyebrow}</p>
-      <h2 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">{title}</h2>
-      <p className="mt-4 text-lg text-slate-600">{description}</p>
+      <p className="mb-2 text-xs font-bold uppercase tracking-[0.25em] text-primary">{eyebrow}</p>
+      <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{title}</h2>
+      <p className="mt-3 text-base leading-relaxed text-slate-600">{description}</p>
     </div>
   );
 }
 
 function FeatureCard({ title, description, icon: Icon }) {
   return (
-    <Card className="border-slate-200/80 bg-white/80 shadow-sm">
+    <Card className="group glass-card rounded-2xl">
       <CardContent className="p-6">
-        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900 text-white">
+        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-slate-900 text-white shadow-md group-hover:scale-110 group-hover:bg-primary transition-all duration-300">
           <Icon className="h-6 w-6" />
         </div>
-        <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
+        <h3 className="text-lg font-bold text-slate-900 group-hover:text-primary transition-colors">{title}</h3>
         <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
       </CardContent>
     </Card>
@@ -169,32 +165,41 @@ function FeatureCard({ title, description, icon: Icon }) {
 
 function RoomCard({ room }) {
   return (
-    <Card className="overflow-hidden border-slate-200/80 bg-white shadow-sm">
-      <img src={room.image} alt={room.title} className="h-52 w-full object-cover" loading="lazy" decoding="async" />
-      <CardContent className="p-6">
-        <div className="mb-3 flex items-start justify-between gap-3">
-          <div>
-            <h3 className="text-xl font-semibold text-slate-900">{room.title}</h3>
-            <p className="mt-2 text-sm text-slate-600">{room.description}</p>
-          </div>
-          <div className="rounded-full bg-amber-100 px-3 py-1 text-sm font-medium text-amber-700">
-            ★ {room.rating}
-          </div>
+    <Card className="group overflow-hidden glass-card rounded-2xl">
+      <div className="img-zoom-container h-52 relative">
+        <img
+          src={room.image}
+          alt={room.title}
+          className="img-zoom-target h-full w-full object-cover"
+          loading="lazy"
+          decoding="async"
+        />
+        <div className="absolute top-3 right-3 rounded-full bg-slate-900/80 backdrop-blur px-3 py-1 text-xs font-semibold text-amber-400 border border-amber-400/30">
+          ★ {room.rating}
         </div>
-        <div className="mb-4 flex flex-wrap gap-2">
+      </div>
+      <CardContent className="p-6">
+        <h3 className="text-xl font-bold text-slate-900 group-hover:text-primary transition-colors">{room.title}</h3>
+        <p className="mt-2 text-sm text-slate-600 line-clamp-2">{room.description}</p>
+        
+        <div className="my-4 flex flex-wrap gap-1.5">
           {room.amenities.map((item) => (
-            <span key={item} className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
+            <span key={item} className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
               {item}
             </span>
           ))}
         </div>
-        <div className="flex items-center justify-between">
+        
+        <div className="flex items-center justify-between pt-2 border-t border-slate-100">
           <div>
-            <p className="text-sm text-slate-500">Starting at</p>
-            <p className="text-lg font-semibold text-slate-900">{room.price}</p>
+            <p className="text-xs text-slate-500 uppercase tracking-wider">Starting at</p>
+            <p className="text-lg font-bold text-slate-900">{room.price}</p>
           </div>
-          <Button size="sm" className="rounded-full">
-            View details
+          <Button asChild size="sm" className="rounded-xl btn-hover-effect">
+            <Link to="/login">
+              Book Room
+              <ChevronRight className="h-4 w-4 ml-1" />
+            </Link>
           </Button>
         </div>
       </CardContent>
@@ -204,416 +209,476 @@ function RoomCard({ room }) {
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
-          <a href="#home" className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-900 text-white shadow-sm">
+    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans">
+      {/* Sticky Header Nav */}
+      <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 py-3.5 lg:px-8">
+          <a href="#home" className="flex items-center gap-3 group">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white shadow-md shadow-primary/30 group-hover:scale-105 transition-transform">
               <Home className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-lg font-semibold tracking-tight text-slate-900">Aurelia Hotel</p>
-              <p className="text-sm text-slate-500">Luxury stays, effortless booking</p>
+              <p className="text-lg font-extrabold tracking-tight text-slate-900 group-hover:text-primary transition-colors">Aurelia Hotel</p>
+              <p className="text-[11px] text-slate-500 font-medium">Luxury stays, effortless booking</p>
             </div>
           </a>
-          <nav className="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex">
+
+          {/* Navigation Links */}
+          <nav aria-label="Main Navigation" className="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex">
             {navigation.map((item) => (
-              <a key={item.href} href={item.href} className="transition hover:text-slate-900">
+              <a key={item.href} href={item.href} className="transition-colors hover:text-primary font-semibold nav-link-indicator py-1">
                 {item.label}
               </a>
             ))}
           </nav>
-          <div className="flex items-center gap-3">
-            <Button asChild variant="ghost" className="hidden sm:inline-flex">
-              <Link to="/login">Login</Link>
+
+          {/* Actions: Prominent Register & Login */}
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Button asChild variant="ghost" size="sm" className="font-semibold text-slate-700 hover:text-slate-900 rounded-xl">
+              <Link to="/login" className="flex items-center gap-1.5">
+                <LogIn className="h-4 w-4 text-slate-500" />
+                Login
+              </Link>
             </Button>
-            <Button className="rounded-full px-5">Sign up</Button>
+            <Button asChild size="sm" className="rounded-xl px-4 font-semibold btn-hover-effect shadow-md shadow-primary/25">
+              <Link to="/register" className="flex items-center gap-1.5">
+                <UserPlus className="h-4 w-4" />
+                Register
+              </Link>
+            </Button>
           </div>
         </div>
       </header>
 
-      <main id="home">
+      {/* Main Content */}
+      <main id="home" className="space-y-16 lg:space-y-24">
+        {/* Hero Section */}
         <section className="relative overflow-hidden bg-slate-950 text-white">
           <div
-            className="absolute inset-0 bg-cover bg-center"
+            className="absolute inset-0 bg-cover bg-center opacity-40 scale-105 transition-transform duration-1000"
             style={{
               backgroundImage:
-                "url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1800&q=80')",
+                "url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1800&q=80')",
             }}
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-900/80 to-slate-950/40" />
-          <div className="relative mx-auto flex min-h-[92vh] max-w-7xl flex-col justify-center px-6 py-24 lg:px-8">
-            <div className="max-w-3xl">
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-sm text-slate-200 backdrop-blur">
-                <Sparkles className="h-4 w-4" />
-                Premium hospitality, refined comfort
-              </div>
-              <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-7xl">
-                Elevate every stay with timeless luxury.
-              </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl">
-                Discover a modern hotel experience designed for business travelers, vacationers, and unforgettable escapes.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-4">
-                <Button asChild size="lg" className="rounded-full px-7">
-                <a href="#availability">Book now <ArrowRight className="h-4 w-4" /></a>
-              </Button>
-                <Button variant="outline" size="lg" className="rounded-full border-white/20 bg-white/10 text-white hover:bg-white/20">
-                  Explore rooms
-                </Button>
-              </div>
-            </div>
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-slate-950/40" />
 
-            <div id="availability" className="mt-12 grid gap-5 rounded-[2rem] border border-white/15 bg-white/10 p-6 shadow-2xl backdrop-blur-xl lg:grid-cols-[1.2fr_0.8fr]">
-              <div className="grid gap-4 md:grid-cols-2">
-                <div>
-                  <Label className="mb-2 block text-sm text-slate-200">Check-in</Label>
-                  <div className="flex items-center gap-2 rounded-2xl border border-white/10 bg-slate-950/40 px-3 py-2 text-sm text-slate-100">
-                    <CalendarDays className="h-4 w-4" />
-                    <Input type="date" className="border-0 bg-transparent p-0 text-slate-100" />
-                  </div>
+          <div className="relative mx-auto flex min-h-[85vh] max-w-7xl flex-col justify-center px-4 sm:px-6 py-20 lg:px-8">
+            <AnimatedSection variant="slide-up">
+              <div className="max-w-3xl">
+                <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold text-slate-200 backdrop-blur shadow-sm">
+                  <Sparkles className="h-4 w-4 text-amber-400" />
+                  Premium Hospitality & Timeless Elegance
                 </div>
-                <div>
-                  <Label className="mb-2 block text-sm text-slate-200">Check-out</Label>
-                  <div className="flex items-center gap-2 rounded-2xl border border-white/10 bg-slate-950/40 px-3 py-2 text-sm text-slate-100">
-                    <CalendarDays className="h-4 w-4" />
-                    <Input type="date" className="border-0 bg-transparent p-0 text-slate-100" />
-                  </div>
-                </div>
-                <div>
-                  <Label className="mb-2 block text-sm text-slate-200">Guests</Label>
-                  <Select defaultValue="2">
-                    <SelectTrigger className="rounded-2xl border-white/10 bg-slate-950/40 text-slate-100">
-                      <SelectValue placeholder="Guests" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="1">1 Guest</SelectItem>
-                      <SelectItem value="2">2 Guests</SelectItem>
-                      <SelectItem value="4">4 Guests</SelectItem>
-                      <SelectItem value="6">6 Guests</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div>
-                  <Label className="mb-2 block text-sm text-slate-200">Room type</Label>
-                  <Select defaultValue="suite">
-                    <SelectTrigger className="rounded-2xl border-white/10 bg-slate-950/40 text-slate-100">
-                      <SelectValue placeholder="Room type" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="suite">Suite</SelectItem>
-                      <SelectItem value="deluxe">Deluxe</SelectItem>
-                      <SelectItem value="family">Family</SelectItem>
-                      <SelectItem value="luxury">Luxury</SelectItem>
-                    </SelectContent>
-                  </Select>
+                <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl leading-tight">
+                  Elevate every stay with timeless luxury.
+                </h1>
+                <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
+                  Discover a modern hotel experience designed for business travelers, vacationers, and unforgettable escapes.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-4">
+                  <Button asChild size="lg" className="rounded-xl px-7 text-base font-semibold btn-hover-effect shadow-xl shadow-primary/40">
+                    <Link to="/register" className="flex items-center gap-2">
+                      Get Started <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </Button>
+                  <Button asChild variant="outline" size="lg" className="rounded-xl border-white/25 bg-white/10 text-white hover:bg-white/20 backdrop-blur font-semibold">
+                    <a href="#rooms">Explore Rooms</a>
+                  </Button>
                 </div>
               </div>
-              <div className="flex flex-col justify-between rounded-[1.5rem] bg-slate-950/60 p-6">
-                <div>
-                  <p className="text-sm uppercase tracking-[0.3em] text-slate-400">Availability</p>
-                  <h2 className="mt-3 text-3xl font-semibold text-white">Reserve your preferred room in minutes.</h2>
-                  <p className="mt-3 text-sm leading-6 text-slate-300">
-                    Fast check-in, premium amenities, and unforgettable views await you.
-                  </p>
+            </AnimatedSection>
+
+            {/* Quick Availability Widget */}
+            <AnimatedSection variant="slide-up" delay={200} className="mt-12">
+              <div id="availability" className="grid gap-6 rounded-3xl border border-white/15 bg-white/10 p-6 sm:p-8 shadow-2xl backdrop-blur-xl lg:grid-cols-[1.2fr_0.8fr]">
+                <div className="grid gap-4 md:grid-cols-2">
+                  <div>
+                    <Label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-300">Check-in Date</Label>
+                    <div className="flex items-center gap-2 rounded-xl border border-white/15 bg-slate-950/50 px-3.5 py-2 text-sm text-slate-100">
+                      <CalendarDays className="h-4 w-4 text-primary" />
+                      <Input type="date" defaultValue="2026-08-01" className="border-0 bg-transparent p-0 text-slate-100 focus-visible:ring-0" />
+                    </div>
+                  </div>
+                  <div>
+                    <Label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-300">Check-out Date</Label>
+                    <div className="flex items-center gap-2 rounded-xl border border-white/15 bg-slate-950/50 px-3.5 py-2 text-sm text-slate-100">
+                      <CalendarDays className="h-4 w-4 text-primary" />
+                      <Input type="date" defaultValue="2026-08-05" className="border-0 bg-transparent p-0 text-slate-100 focus-visible:ring-0" />
+                    </div>
+                  </div>
+                  <div>
+                    <Label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-300">Guests</Label>
+                    <Select defaultValue="2">
+                      <SelectTrigger className="rounded-xl border-white/15 bg-slate-950/50 text-slate-100">
+                        <SelectValue placeholder="Guests" />
+                      </SelectTrigger>
+                      <SelectContent className="bg-slate-900 border-white/15 text-white">
+                        <SelectItem value="1">1 Guest</SelectItem>
+                        <SelectItem value="2">2 Guests</SelectItem>
+                        <SelectItem value="4">4 Guests</SelectItem>
+                        <SelectItem value="6">6 Guests</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <Label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-300">Room Type</Label>
+                    <Select defaultValue="suite">
+                      <SelectTrigger className="rounded-xl border-white/15 bg-slate-950/50 text-slate-100">
+                        <SelectValue placeholder="Room type" />
+                      </SelectTrigger>
+                      <SelectContent className="bg-slate-900 border-white/15 text-white">
+                        <SelectItem value="suite">Ocean View Suite</SelectItem>
+                        <SelectItem value="deluxe">Royal Deluxe</SelectItem>
+                        <SelectItem value="family">Family Residence</SelectItem>
+                        <SelectItem value="luxury">Moonlight Penthouse</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
                 </div>
-                <Button size="lg" className="mt-6 w-full rounded-full">
-                  Search rooms <ArrowRight className="h-4 w-4" />
-                </Button>
+
+                <div className="flex flex-col justify-between rounded-2xl bg-slate-950/70 p-6 border border-white/10">
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary">Instant Reservation</p>
+                    <h2 className="mt-2 text-2xl font-bold text-white">Reserve your preferred room in seconds.</h2>
+                    <p className="mt-2 text-xs leading-relaxed text-slate-300">
+                      Fast check-in, premium amenities, and ocean views await your arrival.
+                    </p>
+                  </div>
+                  <Button asChild size="lg" className="mt-6 w-full rounded-xl font-semibold btn-hover-effect">
+                    <Link to="/login" className="flex items-center justify-center gap-2">
+                      Check Availability & Book <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </Button>
+                </div>
               </div>
-            </div>
+            </AnimatedSection>
           </div>
         </section>
 
-        <section id="rooms" className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
-          <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <SectionHeading
-              eyebrow="Featured rooms"
-              title="Designed for comfort, crafted for unforgettable stays."
-              description="Every suite blends elevated design, attentive service, and understated luxury for every traveler."
-            />
-            <Button variant="outline" className="rounded-full">
-              Explore all rooms <ChevronRight className="h-4 w-4" />
-            </Button>
-          </div>
-          <div className="grid gap-6 lg:grid-cols-3">
-            {featuredRooms.map((room) => (
-              <RoomCard key={room.title} room={room} />
-            ))}
-          </div>
-        </section>
-
-        <section className="mx-auto max-w-7xl px-6 pb-20 lg:px-8">
-          <div className="mb-8">
-            <SectionHeading
-              eyebrow="Room categories"
-              title="Choose the ideal fit for your stay."
-              description="From calm retreats to expansive suites, every category offers distinct comfort and style."
-            />
-          </div>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
-            {roomCategories.map((category) => (
-              <Card key={category.name} className="border-slate-200/80 bg-white shadow-sm">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-lg font-semibold text-slate-900">{category.name}</h3>
-                    <BedDouble className="h-5 w-5 text-slate-400" />
-                  </div>
-                  <p className="mt-3 text-sm text-slate-600">{category.description}</p>
-                  <p className="mt-4 text-xl font-semibold text-slate-900">From {category.price}/night</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </section>
-
-        <section className="border-y border-slate-200/80 bg-white/70 py-20">
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
-            <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        {/* Featured Rooms */}
+        <section id="rooms" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <AnimatedSection variant="slide-up">
+            <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
               <SectionHeading
-                eyebrow="Popular rooms"
-                title="Our most loved stays and premium picks."
-                description="Guests return for the atmosphere, service, and thoughtful amenities that set us apart."
+                eyebrow="Featured Stays"
+                title="Designed for comfort, crafted for luxury."
+                description="Every suite blends elevated interior design, attentive room service, and quiet luxury."
+              />
+              <Button asChild variant="outline" className="rounded-xl font-semibold border-slate-300">
+                <Link to="/login" className="flex items-center gap-1.5">
+                  Browse All Suites <ChevronRight className="h-4 w-4" />
+                </Link>
+              </Button>
+            </div>
+          </AnimatedSection>
+
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {featuredRooms.map((room, idx) => (
+              <AnimatedSection key={room.title} variant="slide-up" delay={idx * 150}>
+                <RoomCard room={room} />
+              </AnimatedSection>
+            ))}
+          </div>
+        </section>
+
+        {/* Categories */}
+        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <AnimatedSection variant="slide-up">
+            <div className="mb-8">
+              <SectionHeading
+                eyebrow="Room Categories"
+                title="Choose the ideal fit for your trip."
+                description="From single retreats to expansive penthouses, every room offers distinct comfort."
               />
             </div>
-            <div className="grid gap-5 lg:grid-cols-3">
-              {popularRooms.map((room) => (
-                <Card key={room.name} className="border-slate-200/80 bg-slate-950 text-white shadow-sm">
-                  <CardContent className="p-6">
-                    <div className="flex items-center justify-between">
-                      <p className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-slate-300">
-                        {room.badge}
-                      </p>
-                      <div className="flex items-center gap-1 text-amber-300">
-                        <Star className="h-4 w-4" />
-                        <span className="text-sm font-medium">4.9</span>
+          </AnimatedSection>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {roomCategories.map((category, idx) => (
+              <AnimatedSection key={category.name} variant="zoom-in" delay={idx * 100}>
+                <Card className="group glass-card rounded-2xl h-full">
+                  <CardContent className="p-5 flex flex-col justify-between h-full">
+                    <div>
+                      <div className="flex items-center justify-between mb-2">
+                        <h3 className="text-lg font-bold text-slate-900 group-hover:text-primary transition-colors">{category.name}</h3>
+                        <BedDouble className="h-5 w-5 text-slate-400 group-hover:text-primary transition-colors" />
                       </div>
+                      <p className="text-xs text-slate-600">{category.description}</p>
                     </div>
-                    <h3 className="mt-6 text-2xl font-semibold">{room.name}</h3>
-                    <p className="mt-2 text-sm text-slate-300">Quiet luxury, seamless comfort, and elevated details.</p>
-                    <div className="mt-6 flex items-center justify-between">
-                      <p className="text-xl font-semibold">${room.price}/night</p>
-                      <Button className="rounded-full bg-white text-slate-900 hover:bg-slate-100">
-                        Reserve
-                      </Button>
-                    </div>
+                    <p className="mt-4 text-lg font-bold text-slate-900">From {category.price}<span className="text-xs font-normal text-slate-500">/night</span></p>
                   </CardContent>
                 </Card>
+              </AnimatedSection>
+            ))}
+          </div>
+        </section>
+
+        {/* Popular Rooms Highlight */}
+        <section className="border-y border-slate-200/80 bg-slate-900 text-white py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <AnimatedSection variant="slide-left">
+              <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary">Guest Favorites</p>
+                  <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">Our most sought-after signature suites.</h2>
+                </div>
+              </div>
+            </AnimatedSection>
+
+            <div className="grid gap-6 md:grid-cols-3">
+              {popularRooms.map((room, idx) => (
+                <AnimatedSection key={room.name} variant="slide-up" delay={idx * 150}>
+                  <Card className="group rounded-2xl bg-slate-950 border border-slate-800 text-white shadow-xl hover:border-primary/40 transition-all duration-300">
+                    <CardContent className="p-6">
+                      <div className="flex items-center justify-between mb-4">
+                        <span className="rounded-full bg-primary/20 border border-primary/30 px-3 py-1 text-xs font-semibold text-primary">
+                          {room.badge}
+                        </span>
+                        <div className="flex items-center gap-1 text-amber-400">
+                          <Star className="h-4 w-4 fill-amber-400" />
+                          <span className="text-xs font-bold">4.9</span>
+                        </div>
+                      </div>
+                      <h3 className="text-xl font-bold group-hover:text-primary transition-colors">{room.name}</h3>
+                      <p className="mt-2 text-xs text-slate-400">Quiet luxury, private ocean balcony, and personalized concierge.</p>
+                      <div className="mt-6 flex items-center justify-between pt-4 border-t border-slate-800">
+                        <p className="text-xl font-bold">{room.price}<span className="text-xs text-slate-400 font-normal">/night</span></p>
+                        <Button asChild size="sm" className="rounded-xl font-semibold btn-hover-effect">
+                          <Link to="/register">Reserve Suite</Link>
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </AnimatedSection>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
-          <div className="mb-8">
-            <SectionHeading
-              eyebrow="Room amenities"
-              title="Every detail designed for effortless comfort."
-              description="Experience thoughtful touches, elevated essentials, and refined hospitality in every room."
-            />
-          </div>
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-            {amenities.map((item) => {
+        {/* Amenities */}
+        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <AnimatedSection variant="slide-up">
+            <div className="mb-8">
+              <SectionHeading
+                eyebrow="Room Amenities"
+                title="Every detail designed for effortless comfort."
+                description="Experience modern essentials, fast connectivity, and refined hospitality in every stay."
+              />
+            </div>
+          </AnimatedSection>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {amenities.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <Card key={item.title} className="border-slate-200/80 bg-white shadow-sm">
-                  <CardContent className="p-6">
-                    <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-900">
-                      <Icon className="h-6 w-6" />
-                    </div>
-                    <h3 className="text-lg font-semibold text-slate-900">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-slate-600">{item.description}</p>
-                  </CardContent>
-                </Card>
+                <AnimatedSection key={item.title} variant="slide-up" delay={idx * 80}>
+                  <Card className="group glass-card rounded-2xl h-full">
+                    <CardContent className="p-5">
+                      <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-slate-900 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <h3 className="text-base font-bold text-slate-900 group-hover:text-primary transition-colors">{item.title}</h3>
+                      <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">{item.description}</p>
+                    </CardContent>
+                  </Card>
+                </AnimatedSection>
               );
             })}
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-6 pb-20 lg:px-8">
-          <div className="mb-8">
-            <SectionHeading
-              eyebrow="Why choose us"
-              title="A hotel experience built around confidence and comfort."
-              description="From seamless booking to exceptional support, every touchpoint is optimized for convenience."
-            />
-          </div>
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {whyChoose.map((item) => {
-              const Icon = item.icon;
-              return <FeatureCard key={item.title} title={item.title} description={item.description} icon={Icon} />;
-            })}
-          </div>
-        </section>
-
-        <section id="about" className="mx-auto max-w-7xl px-6 pb-20 lg:px-8">
-          <Card className="overflow-hidden border-slate-200/80 bg-gradient-to-br from-slate-950 to-slate-800 text-white shadow-xl">
-            <div className="grid gap-8 p-8 lg:grid-cols-[1.1fr_0.9fr] lg:p-12">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.3em] text-slate-400">About our hotel</p>
-                <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-                  A sanctuary where polished design meets warm, personal service.
-                </h2>
-                <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-300">
-                  Since opening our doors, Aurelia Hotel has been known for thoughtful architecture, intimate service, and memorable stays for both leisure and business guests.
-                </p>
-                <div className="mt-8 flex flex-wrap gap-4">
-                  <div className="rounded-2xl border border-white/10 bg-white/10 px-4 py-3">
-                    <p className="text-2xl font-semibold">98%</p>
-                    <p className="text-sm text-slate-300">Guest satisfaction</p>
-                  </div>
-                  <div className="rounded-2xl border border-white/10 bg-white/10 px-4 py-3">
-                    <p className="text-2xl font-semibold">24</p>
-                    <p className="text-sm text-slate-300">Luxury suites</p>
-                  </div>
-                  <div className="rounded-2xl border border-white/10 bg-white/10 px-4 py-3">
-                    <p className="text-2xl font-semibold">4.9/5</p>
-                    <p className="text-sm text-slate-300">Average rating</p>
-                  </div>
-                </div>
-                <Button size="lg" className="mt-8 rounded-full bg-white text-slate-900 hover:bg-slate-100">
-                  Learn more <ArrowRight className="h-4 w-4" />
-                </Button>
-              </div>
-              <div className="rounded-[2rem] border border-white/10 bg-white/10 p-6 backdrop-blur">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15">
-                    <MapPin className="h-6 w-6" />
-                  </div>
-                  <div>
-                    <p className="text-lg font-semibold">Prime location</p>
-                    <p className="text-sm text-slate-300">A short stroll from the marina and city center.</p>
-                  </div>
-                </div>
-                <div className="mt-6 space-y-4">
-                  {[
-                    "Private airport transfers",
-                    "Boutique lounge and rooftop terrace",
-                    "Concierge-led local recommendations",
-                  ].map((item) => (
-                    <div key={item} className="flex items-center gap-3 rounded-2xl bg-slate-900/30 px-4 py-3 text-sm text-slate-200">
-                      <CheckCircle2 className="h-5 w-5 text-emerald-400" />
-                      {item}
-                    </div>
-                  ))}
-                </div>
-              </div>
+        {/* Why Choose Us */}
+        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <AnimatedSection variant="slide-right">
+            <div className="mb-8">
+              <SectionHeading
+                eyebrow="Why Choose Aurelia"
+                title="Hospitality built around confidence and comfort."
+                description="From instant booking to 24/7 concierge support, we make your journey seamless."
+              />
             </div>
-          </Card>
-        </section>
+          </AnimatedSection>
 
-        <section id="services" className="mx-auto max-w-7xl px-6 pb-20 lg:px-8">
-          <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <SectionHeading
-              eyebrow="Special offers"
-              title="Seasonal deals and exclusive perks."
-              description="Take advantage of limited-time offers crafted for your ideal escape."
-            />
-          </div>
-          <div className="grid gap-5 lg:grid-cols-3">
-            {offers.map((offer) => (
-              <Card key={offer.title} className="border-slate-200/80 bg-white shadow-sm">
-                <CardContent className="p-6">
-                  <p className="text-sm font-semibold uppercase tracking-[0.3em] text-slate-500">{offer.subtitle}</p>
-                  <h3 className="mt-3 text-xl font-semibold text-slate-900">{offer.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">{offer.description}</p>
-                  <Button variant="ghost" className="mt-6 px-0 text-slate-900">
-                    Claim offer <ChevronRight className="h-4 w-4" />
-                  </Button>
-                </CardContent>
-              </Card>
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {whyChoose.map((item, idx) => (
+              <AnimatedSection key={item.title} variant="slide-up" delay={idx * 100}>
+                <FeatureCard title={item.title} description={item.description} icon={item.icon} />
+              </AnimatedSection>
             ))}
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-6 pb-20 lg:px-8">
-          <div className="mb-8">
-            <SectionHeading
-              eyebrow="Services"
-              title="Everything you need, from arrival to departure."
-              description="Premium services and thoughtful facilities keep your stay smooth, indulgent, and memorable."
-            />
+        {/* About Section */}
+        <section id="about" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <AnimatedSection variant="slide-up">
+            <Card className="overflow-hidden rounded-3xl border-0 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 text-white shadow-2xl">
+              <div className="grid gap-8 p-8 lg:grid-cols-[1.1fr_0.9fr] lg:p-12 items-center">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary">About Our Hotel</p>
+                  <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl leading-snug">
+                    A sanctuary where polished design meets warm, personal service.
+                  </h2>
+                  <p className="mt-4 text-base leading-relaxed text-slate-300">
+                    Aurelia Hotel offers luxury accommodations, fine dining, spa rituals, and attentive 24/7 concierge service for vacationers and corporate guests alike.
+                  </p>
+                  <div className="mt-8 flex flex-wrap gap-4">
+                    <div className="rounded-2xl border border-white/10 bg-white/10 px-5 py-3.5 backdrop-blur">
+                      <p className="text-2xl font-bold text-white">98%</p>
+                      <p className="text-xs text-slate-300">Guest Satisfaction</p>
+                    </div>
+                    <div className="rounded-2xl border border-white/10 bg-white/10 px-5 py-3.5 backdrop-blur">
+                      <p className="text-2xl font-bold text-white">24</p>
+                      <p className="text-xs text-slate-300">Luxury Suites</p>
+                    </div>
+                    <div className="rounded-2xl border border-white/10 bg-white/10 px-5 py-3.5 backdrop-blur">
+                      <p className="text-2xl font-bold text-amber-400">4.9 / 5</p>
+                      <p className="text-xs text-slate-300">Average Rating</p>
+                    </div>
+                  </div>
+                  <Button asChild size="lg" className="mt-8 rounded-xl font-semibold btn-hover-effect">
+                    <Link to="/register" className="flex items-center gap-2">
+                      Join Lumina Grand Rewards <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </Button>
+                </div>
+
+                <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur space-y-4">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/20 text-primary border border-primary/30">
+                      <MapPin className="h-6 w-6" />
+                    </div>
+                    <div>
+                      <p className="text-lg font-bold">Prime Waterfront Location</p>
+                      <p className="text-xs text-slate-300">Minutes from the city harbor and financial district.</p>
+                    </div>
+                  </div>
+                  <div className="space-y-3 pt-2">
+                    {[
+                      "Private airport pickup and luxury transfer",
+                      "Boutique lounge with panoramic views",
+                      "Personal concierge-led local excursions",
+                    ].map((item) => (
+                      <div key={item} className="flex items-center gap-3 rounded-xl bg-slate-900/60 px-4 py-3 text-xs font-medium text-slate-200 border border-white/5">
+                        <CheckCircle2 className="h-4 w-4 text-emerald-400 flex-shrink-0" />
+                        {item}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </AnimatedSection>
+        </section>
+
+        {/* Offers & Services */}
+        <section id="services" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <AnimatedSection variant="slide-up">
+            <div className="mb-8">
+              <SectionHeading
+                eyebrow="Exclusive Offers"
+                title="Seasonal deals & guest privileges."
+                description="Take advantage of limited-time packages tailored for unforgettable escapes."
+              />
+            </div>
+          </AnimatedSection>
+
+          <div className="grid gap-5 md:grid-cols-3 mb-16">
+            {offers.map((offer, idx) => (
+              <AnimatedSection key={offer.title} variant="slide-up" delay={idx * 150}>
+                <Card className="group glass-card rounded-2xl h-full flex flex-col justify-between">
+                  <CardContent className="p-6">
+                    <span className="text-xs font-bold uppercase tracking-wider text-primary">{offer.subtitle}</span>
+                    <h3 className="mt-2 text-xl font-bold text-slate-900 group-hover:text-primary transition-colors">{offer.title}</h3>
+                    <p className="mt-2 text-xs text-slate-600 leading-relaxed">{offer.description}</p>
+                    <Button asChild variant="ghost" className="mt-4 p-0 h-auto text-primary font-semibold hover:bg-transparent">
+                      <Link to="/register" className="flex items-center gap-1">
+                        Claim Offer <ChevronRight className="h-4 w-4" />
+                      </Link>
+                    </Button>
+                  </CardContent>
+                </Card>
+              </AnimatedSection>
+            ))}
           </div>
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-5">
-            {services.map((service) => {
+
+          <AnimatedSection variant="slide-up">
+            <div className="mb-8">
+              <SectionHeading
+                eyebrow="Hotel Facilities"
+                title="Everything for a seamless, luxurious stay."
+                description="From gourmet dining to wellness therapy, explore our premium services."
+              />
+            </div>
+          </AnimatedSection>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {services.map((service, idx) => {
               const Icon = service.icon;
               return (
-                <Card key={service.title} className="border-slate-200/80 bg-white shadow-sm">
-                  <CardContent className="p-6">
-                    <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-900">
-                      <Icon className="h-6 w-6" />
-                    </div>
-                    <h3 className="text-lg font-semibold text-slate-900">{service.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-slate-600">{service.description}</p>
-                  </CardContent>
-                </Card>
+                <AnimatedSection key={service.title} variant="zoom-in" delay={idx * 80}>
+                  <Card className="group glass-card rounded-2xl h-full">
+                    <CardContent className="p-5">
+                      <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-white group-hover:bg-primary transition-colors duration-300">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <h3 className="text-base font-bold text-slate-900 group-hover:text-primary transition-colors">{service.title}</h3>
+                      <p className="mt-1 text-xs text-slate-600">{service.description}</p>
+                    </CardContent>
+                  </Card>
+                </AnimatedSection>
               );
             })}
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-6 pb-20 lg:px-8">
-          <div className="mb-8">
-            <SectionHeading
-              eyebrow="Facilities"
-              title="Designed for modern travelers and elevated retreats."
-              description="From wellness to concierge care, our facilities support every moment of your stay."
-            />
-          </div>
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-            {facilities.map((facility) => {
-              const Icon = facility.icon;
-              return (
-                <Card key={facility.title} className="border-slate-200/80 bg-white shadow-sm">
-                  <CardContent className="p-6">
-                    <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900 text-white">
-                      <Icon className="h-6 w-6" />
-                    </div>
-                    <h3 className="text-lg font-semibold text-slate-900">{facility.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-slate-600">{facility.description}</p>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
-        </section>
-
-        <section id="gallery" className="mx-auto max-w-7xl px-6 pb-24 lg:px-8">
-          <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <SectionHeading
-              eyebrow="Photo gallery"
-              title="A glimpse of the atmosphere, design, and view."
-              description="Every corner of our property has been curated to feel calm, luxurious, and effortlessly welcoming."
-            />
-          </div>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            {galleryImages.map((image, index) => (
-              <img
-                key={image}
-                src={image}
-                alt={`Hotel gallery ${index + 1}`}
-                className={`h-72 w-full rounded-[1.5rem] object-cover ${index === 0 ? "md:col-span-2 md:h-80" : ""}`}
-                loading="lazy"
-                decoding="async"
+        {/* Gallery */}
+        <section id="gallery" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-12">
+          <AnimatedSection variant="slide-up">
+            <div className="mb-8">
+              <SectionHeading
+                eyebrow="Visual Gallery"
+                title="A glimpse of atmosphere, design, and scenery."
+                description="Curated spaces crafted to feel calm, elegant, and modern."
               />
+            </div>
+          </AnimatedSection>
+
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {galleryImages.map((image, index) => (
+              <AnimatedSection key={`gallery-img-${index}`} variant="zoom-in" delay={index * 120} className={index === 0 ? "md:col-span-2" : ""}>
+                <div className="img-zoom-container h-72 w-full rounded-2xl relative shadow-md">
+                  <img
+                    src={image}
+                    alt={`Aurelia Hotel property gallery ${index + 1}`}
+                    className="img-zoom-target h-full w-full object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </AnimatedSection>
             ))}
           </div>
         </section>
       </main>
 
-      <footer id="contact" className="border-t border-slate-200/80 bg-white/80">
-        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-10 text-sm text-slate-600 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+      {/* Footer */}
+      <footer id="contact" className="border-t border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 sm:px-6 py-10 text-xs text-slate-600 lg:flex-row lg:items-center lg:justify-between lg:px-8">
           <div>
-            <p className="text-lg font-semibold text-slate-900">Aurelia Hotel</p>
-            <p className="mt-2 max-w-xl">Reserve your stay with a refined, modern experience crafted for comfort and convenience.</p>
+            <p className="text-base font-extrabold text-slate-900">Aurelia Hotel & Resort</p>
+            <p className="mt-1 max-w-md text-slate-500">Luxury accommodations and 24/7 guest services. Experience ultimate comfort.</p>
           </div>
-          <div className="flex flex-wrap gap-4">
-            <a href="mailto:hello@aureliahotel.com" className="transition hover:text-slate-900">
+          <div className="flex flex-wrap items-center gap-6 font-medium">
+            <a href="mailto:hello@aureliahotel.com" className="hover:text-primary transition-colors">
               hello@aureliahotel.com
             </a>
-            <a href="tel:+18005550199" className="transition hover:text-slate-900">
+            <a href="tel:+18005550199" className="hover:text-primary transition-colors">
               +1 (800) 555-0199
             </a>
+            <Link to="/register" className="text-primary font-bold hover:underline">
+              Register Account
+            </Link>
           </div>
         </div>
       </footer>

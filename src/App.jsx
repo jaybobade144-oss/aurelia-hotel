@@ -4,6 +4,7 @@ import { Toaster } from "sonner";
 
 // Auth
 import LoginPage from "@/features/auth/LoginPage";
+import RegisterPage from "@/features/auth/RegisterPage";
 import { AdminGuard, CustomerGuard } from "@/features/auth/Guards";
 
 // Public home
@@ -40,7 +41,6 @@ const CustomerDashboard = lazy(() => import("@/features/dashboard/CustomerDashbo
 const CustomerRoomsPage = lazy(() => import("@/features/rooms/CustomerRoomsPage"));
 const RoomDetailPage = lazy(() => import("@/features/rooms/RoomDetailPage"));
 const CustomerBookingsPage = lazy(() => import("@/features/bookings/CustomerBookingsPage"));
-const CustomerFavoritesPage = lazy(() => import("@/features/favorites/CustomerFavoritesPage"));
 const CustomerProfilePage = lazy(() => import("@/features/profile/CustomerProfilePage"));
 
 function PageLoader() {
@@ -51,7 +51,9 @@ function AdminLayout({ children }) {
   return (
     <AdminGuard>
       <AdminSidebar>
-        <Suspense fallback={<PageLoader />}>{children}</Suspense>
+        <div className="page-fade-in">
+          <Suspense fallback={<PageLoader />}>{children}</Suspense>
+        </div>
       </AdminSidebar>
     </AdminGuard>
   );
@@ -61,7 +63,9 @@ function CustomerLayout({ children }) {
   return (
     <CustomerGuard>
       <CustomerNavbar>
-        <Suspense fallback={<PageLoader />}>{children}</Suspense>
+        <div className="page-fade-in">
+          <Suspense fallback={<PageLoader />}>{children}</Suspense>
+        </div>
       </CustomerNavbar>
     </CustomerGuard>
   );
@@ -86,13 +90,14 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <Toaster position="top-right" richColors closeButton />
+      <Toaster position="bottom-right" richColors closeButton duration={2000} />
       <Routes>
         {/* Public home */}
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<Suspense fallback={<PageLoader />}><HomePage /></Suspense>} />
 
-        {/* Login */}
+        {/* Auth routes */}
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
 
         {/* Admin routes */}
         <Route path="/admin/dashboard" element={<AdminLayout><AdminDashboard /></AdminLayout>} />
@@ -110,7 +115,6 @@ export default function App() {
         <Route path="/customer/rooms" element={<CustomerLayout><CustomerRoomsPage /></CustomerLayout>} />
         <Route path="/customer/rooms/:id" element={<CustomerLayout><RoomDetailPage /></CustomerLayout>} />
         <Route path="/customer/bookings" element={<CustomerLayout><CustomerBookingsPage /></CustomerLayout>} />
-        <Route path="/customer/favorites" element={<CustomerLayout><CustomerFavoritesPage /></CustomerLayout>} />
         <Route path="/customer/profile" element={<CustomerLayout><CustomerProfilePage /></CustomerLayout>} />
 
         {/* Catch-all */}
